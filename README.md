@@ -43,23 +43,34 @@ Contents: [Install](#install-macos) ·
 
 ## Install (macOS)
 
-Python 3.9 or newer.
+Python 3.9 or newer. Paste the two blocks into Terminal.
+
+1. Download the tool and install its Python packages:
+
+   ```zsh
+   git clone https://github.com/stanislavnaydenov/aos-cx-rn-dldr.git ~/Applications/aos-cx-rn-dldr
+   cd ~/Applications/aos-cx-rn-dldr
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   ```
+
+2. Create the `cx-rn` command. This adds a small shell function to `~/.zshrc`
+   (only once, even if you paste it again):
+
+   ```zsh
+   grep -q '^cx-rn()' ~/.zshrc 2>/dev/null || cat >> ~/.zshrc <<'EOF'
+
+   # AOS-CX release notes downloader (https://github.com/stanislavnaydenov/aos-cx-rn-dldr)
+   cx-rn() { "$HOME/Applications/aos-cx-rn-dldr/.venv/bin/python" "$HOME/Applications/aos-cx-rn-dldr/aos_cx_rn_dldr.py" "$@"; }
+   EOF
+   ```
+
+   Open a new Terminal window and check it with `cx-rn --list`.
+
+All examples below use `cx-rn`. Without step 2, type the full command instead:
 
 ```zsh
-git clone https://github.com/stanislavnaydenov/aos-cx-rn-dldr.git ~/Applications/aos-cx-rn-dldr
-cd ~/Applications/aos-cx-rn-dldr
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-```
-
-Add the `cx-rn` command to `~/.zshrc` (next to `cx`, if you have it), then open a new terminal:
-
-```zsh
-# AOS-CX release notes downloader
-cx-rn() {
-  "$HOME/Applications/aos-cx-rn-dldr/.venv/bin/python" \
-    "$HOME/Applications/aos-cx-rn-dldr/aos_cx_rn_dldr.py" "$@"
-}
+~/Applications/aos-cx-rn-dldr/.venv/bin/python ~/Applications/aos-cx-rn-dldr/aos_cx_rn_dldr.py --list
 ```
 
 Update later with `git -C ~/Applications/aos-cx-rn-dldr pull`.
