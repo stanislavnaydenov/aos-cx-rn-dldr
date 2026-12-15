@@ -1,0 +1,2 @@
+# Optional: PDF rendering without Chrome. Also needs Pango (macOS: brew install pango).
+weasyprint==70.0
